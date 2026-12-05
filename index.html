@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CUI</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --ink: #1d1d1f; --ink-soft: #6e6e73; --accent: #2f5bd3; --accent-deep: #2248ad; --hairline: #d2d2d7; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: #f5f5f7; -webkit-font-smoothing: antialiased;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .gate {
+    text-align: center; width: 100%; max-width: 380px; padding: 44px 36px 36px;
+    background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 2px 10px rgba(0,0,0,.07);
+  }
+  .gate h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .gate p { color: var(--ink-soft); font-size: 15px; line-height: 1.4; margin-bottom: 26px; }
+  .gate input {
+    width: 100%; font-size: 17px; padding: 13px 16px; border: 1px solid var(--hairline);
+    border-radius: 12px; outline: none; text-align: center; background: #fff; color: var(--ink);
+  }
+  .gate input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(47,91,211,.14); }
+  .gate button {
+    margin-top: 14px; width: 100%; height: 46px; background: var(--accent); color: #fff; border: none;
+    font: inherit; font-size: 17px; font-weight: 500; border-radius: 999px; cursor: pointer;
+  }
+  .gate button:hover, .gate button:focus-visible { background: var(--accent-deep); outline: none; }
+  .gate .for-pm { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .gate .err { color: #c4161c; font-size: 13.5px; margin-top: 12px; min-height: 18px; }
+</style>
+</head>
+<body>
+<form class="gate" id="gate" method="post" action="#">
+  <h1>CUI</h1>
+  <p>This page is private. Enter the passphrase.</p>
+  <input class="for-pm" type="text" name="username" autocomplete="username" value="CUI" readonly tabindex="-1" aria-hidden="true">
+  <input type="password" id="pw" name="password" autocomplete="current-password" autofocus>
+  <button type="submit">Enter</button>
+  <div class="err" id="err"></div>
+</form>
+<script>
+const SALT = "ZBL2AnMq46CcGJGudmykhg==", DATA = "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";
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(pw) {
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(SALT), iterations: 210000, hash: "SHA-256" },
+    km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const raw = b64(DATA);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12));
+  return new TextDecoder().decode(plain);
+}
+async function attempt(pw, silent) {
+  try {
+    const html = await unlock(pw);
+    sessionStorage.setItem("cui-gate", pw);
+    document.open(); document.write(html); document.close();
+  } catch (e) {
+    if (!silent) document.getElementById("err").textContent = "That passphrase isn’t right.";
+  }
+}
+document.getElementById("gate").addEventListener("submit", ev => {
+  ev.preventDefault();
+  attempt(document.getElementById("pw").value.trim(), false);
+});
+const saved = sessionStorage.getItem("cui-gate");
+if (saved) attempt(saved, true);
+</script>
+</body>
+</html>
