@@ -6,6 +6,14 @@
     <language>en</language>
     <item>
       <title>CUI 0.1.0</title>
+      <pubDate>Fri, 25 Dec 2026 22:35:20 +0000</pubDate>
+      <sparkle:version>2612251735</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/zacharyfgordon-sudo/cui-releases/releases/download/v0.1.0-2612251735/CUI-0.1.0-2612251735.zip" sparkle:edSignature="Ob0nblRznSmAplpdpgdtZQqZAbxgxGNfpJQ2o3UVPBmqkP9yGSO0ftqtJrir1XpzXyu2SqezCLVN0NkTec8wDA==" length="42738855" type="application/octet-stream"/>
+    </item>
+    <item>
+      <title>CUI 0.1.0</title>
       <pubDate>Fri, 25 Dec 2026 21:53:29 +0000</pubDate>
       <sparkle:version>2612251653</sparkle:version>
       <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
